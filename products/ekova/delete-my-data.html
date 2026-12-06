@@ -204,10 +204,15 @@ root: ../../
 
                                 <h2>What's kept</h2>
                                 <ul>
-                                    <li>Feedback you've sent us, with your email address removed</li>
-                                    <!-- CONFIRM: match your actual log retention before publishing. -->
-                                    <li>Server logs, which may include your email address, until they're deleted under
-                                        our routine log retention</li>
+                                    <li>Feedback you've sent us, including any screenshot you attached, with your
+                                        email address removed</li>
+                                    <li>Usage counts (how much you've used each feature, with no content), so that
+                                        deleting doesn't reset your monthly allowance. Your email address is removed
+                                        from them; they keep only a one-way code made from it (a hash), which lets us
+                                        match them to you if you sign in again.</li>
+                                    <li>Server logs, which don't include your email address or content, for up to 30
+                                        days</li>
+                                    <li>Database backups, for up to 7 days</li>
                                 </ul>
                                 <p class="muted">
                                     {{ site.app_name }} doesn't create an account - you sign in with Google, and your Google account

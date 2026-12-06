@@ -491,17 +491,28 @@ root: ../../
                                     <td>Southeast Asia</td>
                                     <td>Central United States</td>
                                 </tr>
+                                <tr>
+                                    <td>Reading documents and the text in photos, transcribing voice (Azure Content
+                                        Understanding, Speech)</td>
+                                    <td>Southeast Asia</td>
+                                    <td>South Central United States</td>
+                                </tr>
+                                <tr>
+                                    <td>AI models: describing photos, extracting details from documents, creating
+                                        embeddings, answering your questions (Azure OpenAI)</td>
+                                    <td>Southeast Asia, but the model may run in another region (see below)</td>
+                                    <td>South Central United States, but the model may run in another region (see
+                                        below)</td>
+                                </tr>
                             </table>
                             <p>
-                                Some processing happens in the <strong>United States whichever region you
-                                    choose</strong>: describing
-                                photos, reading documents and the text in photos, transcribing voice, creating text
-                                embeddings and
-                                answering your questions run on Microsoft Azure services (Azure OpenAI, Speech and
-                                Content Understanding)
-                                in the South Central United States. Your information is sent there to be processed, and
-                                what comes back is
-                                stored in your chosen region.
+                                {{ site.app_name }}'s AI models run on Azure OpenAI as Microsoft "global" deployments. Our Azure
+                                OpenAI service sits in your chosen region, but to have enough capacity Microsoft may run
+                                an individual request in any Azure region worldwide, <strong>outside your region
+                                included</strong>. What's sent for this - a photo, the text read from a document, your
+                                question and the relevant Asset details - is used only to produce the result, which comes
+                                back to {{ site.app_name }} and is stored in your chosen region. Microsoft doesn't store it in the
+                                region where the model ran.
                             </p>
                             <p>
                                 Lemonfox, which reads Ask {{ site.app_name }}'s answers aloud, runs its service on
