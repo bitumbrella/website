@@ -19,5 +19,7 @@ app_pages:
     label: Privacy Policy
   - file: terms-of-service.html
     label: Terms of Service
+  - file: download-my-data.html
+    label: Download My Data
   - file: delete-my-data.html
     label: Delete My Data
