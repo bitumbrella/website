@@ -1,0 +1,411 @@
+---
+root: ../../
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Download My {{ site.app_name }} Data - Bit Umbrella">
+    <link rel="stylesheet" href="../../css/bitumbrella.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#131e1d">
+    <title>Download My {{ site.app_name }} Data - Bit Umbrella</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        :root {
+            --ink: #131e1d;
+            --accent: #d05f01;
+            --muted: #5b6766;
+            --line: #e3e7e6;
+            --danger: #b3261e;
+            --ok: #1e7b45;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ink);
+            background: #f6f7f7;
+            line-height: 1.55;
+        }
+
+        header {
+            background: var(--ink);
+            color: #f5f5f5;
+        }
+
+        .wrap {
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header .wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+
+        header img {
+            height: 36px;
+        }
+
+        header a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        main {
+            padding: 32px 0 48px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            margin: 0 0 6px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin: 28px 0 8px;
+        }
+
+        .lede {
+            color: var(--muted);
+            margin-top: 0;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 22px;
+        }
+
+        ul {
+            padding-left: 1.2em;
+            margin: 6px 0;
+        }
+
+        li {
+            margin: 4px 0;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        input[type=text] {
+            font: inherit;
+            padding: 10px 12px;
+            border: 1px solid #b9c2c1;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        button.danger {
+            font: inherit;
+            font-weight: 700;
+            color: #fff;
+            background: var(--danger);
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 18px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button.primary {
+            font: inherit;
+            font-weight: 700;
+            color: #fff;
+            background: var(--accent);
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 18px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button.primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button.danger:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button.link {
+            font: inherit;
+            background: none;
+            border: 0;
+            color: var(--accent);
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #f2f4f4;
+        }
+
+        .result.ok {
+            background: #e8f5ed;
+            color: var(--ok);
+        }
+
+        .result.err {
+            background: #fbeceb;
+            color: var(--danger);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding-bottom: 32px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bu">
+{% include header.html %}
+        <main class="bu-main">
+            <section class="bu-page">
+                <div class="buu-wrap">
+                    <article class="bu-page-content">
+                        <main class="wrap">
+                            <h1>Download your data</h1>
+                            <p class="lede">Use this page to download a copy of everything {{ site.app_name }} stores
+                                about you - no app needed. In the app, it's in the profile menu &rarr; Download my
+                                data.</p>
+
+                            <div class="card">
+                                <h2 style="margin-top:0">What you get</h2>
+                                <p>One ZIP file with:</p>
+                                <ul>
+                                    <li>Your photos, documents (under the name you gave them) and voice notes, one
+                                        folder per Asset</li>
+                                    <li><strong>data.json</strong>: your Assets with their notes, voice-note
+                                        transcriptions, captions, tags, colours, extracted text and locations; the
+                                        feedback you've sent us; and your plan and usage counts</li>
+                                    <li>Screenshots you attached to feedback</li>
+                                </ul>
+                                <p class="muted">data.json is in JSON, a plain-text format any program can read, so
+                                    you can take your data to another service. You can download your data up to 3
+                                    times a day. A large library can take a few minutes; keep this page open until
+                                    the download starts.</p>
+                            </div>
+
+                            <div class="card">
+                                <h2 style="margin-top:0">Download my data</h2>
+
+                                <section id="signInStep">
+                                    <p>Sign in with the Google account you use in {{ site.app_name }}.</p>
+                                    <div id="googleButton"></div>
+                                    <p id="signInError" class="result err" hidden></p>
+                                </section>
+
+                                <section id="confirmStep" hidden>
+                                    <p>Signed in as <strong id="whoAmI"></strong>. <button class="link"
+                                            id="switchAccount" type="button">Not you?</button></p>
+                                    <button class="primary" id="downloadButton" type="button">Download my
+                                        data</button>
+                                </section>
+
+                                <section id="resultStep" hidden>
+                                    <div id="results"></div>
+                                </section>
+                            </div>
+
+                            <p class="muted" style="margin-top:22px">
+                                Can't sign in, or want your data another way? Email <a
+                                    href="mailto:reachus@bitumbrella.tech?subject={{ site.app_name | url_encode }}%20data%20request">reachus@bitumbrella.tech</a>
+                                from the email address you use in {{ site.app_name }}, and we'll send you a copy within one
+                                month. To delete your data instead, see <a href="delete-my-data.html">Delete my
+                                    data</a>.
+                            </p>
+                        </main>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer class="bu-footer">
+            <div class="bu-footer-inner">
+                ©2020 Bit Umbrella. Designed by <a href="mailto:miller.pb@gmail.com">Paul Miller</a>.
+            </div>
+        </footer>
+    </div>
+    <script src="../../js/behavior.js"></script>
+    <script>
+        // The Google OAuth web client the app's APIs validate tokens against (Authentication:Google:ClientId).
+        const GOOGLE_CLIENT_ID = '886999195054-bnmsmjmdjlrbbf761i36f0lhmeocu2m4.apps.googleusercontent.com';
+
+        // Every app server. A user's data lives on the one they chose at first sign-in; this page finds
+        // it by asking each how many Assets the user has there, as the app does.
+        const SERVERS = [
+            { label: 'Asia', slug: 'asia', url: 'https://api.lyraapp.in' },
+            { label: 'Rest of the world', slug: 'world', url: 'https://api.lyraapp.xyz' },
+        ];
+
+        let idToken = null;
+
+        const $ = id => document.getElementById(id);
+        const show = (id, visible) => { $(id).hidden = !visible; };
+
+        // Display only - the API verifies the token's signature itself.
+        function emailFromToken(token) {
+            const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            return JSON.parse(decodeURIComponent(escape(atob(payload)))).email;
+        }
+
+        function onCredential(response) {
+            idToken = response.credential;
+            $('whoAmI').textContent = emailFromToken(idToken);
+            $('downloadButton').disabled = false;
+            $('downloadButton').textContent = 'Download my data';
+            show('signInStep', false);
+            show('resultStep', false);
+            show('confirmStep', true);
+        }
+
+        function resetToSignIn(message) {
+            idToken = null;
+            show('confirmStep', false);
+            show('resultStep', false);
+            show('signInStep', true);
+            $('signInError').textContent = message || '';
+            show('signInError', Boolean(message));
+        }
+
+        const authorized = () => ({ headers: { Authorization: 'Bearer ' + idToken } });
+
+        // How many Assets the user has on this server; null when it couldn't be asked.
+        async function assetCountOn(server) {
+            try {
+                const response = await fetch(server.url + '/api/asset/Get', authorized());
+
+                if (response.status === 401) return { server, expired: true };
+                if (!response.ok) return { server, count: null };
+
+                const assets = await response.json();
+                return { server, count: Array.isArray(assets) ? assets.length : null };
+            } catch (e) {
+                return { server, count: null };
+            }
+        }
+
+        // GET /api/user/export, saved as a file. The whole ZIP is held in the browser's memory before
+        // it's saved; a very large library is better downloaded from the app, which streams it to disk.
+        async function exportFrom(server, several) {
+            try {
+                const response = await fetch(server.url + '/api/user/export', authorized());
+
+                if (response.status === 401) return { server, expired: true };
+                if (response.status === 429) return { server, error: "you've downloaded your data several times today - please try again tomorrow" };
+                if (!response.ok) return { server, error: 'HTTP ' + response.status };
+
+                const blob = await response.blob();
+                const date = new Date().toISOString().slice(0, 10);
+                const name = '{{ site.app_slug }}-data-' + (several ? server.slug + '-' : '') + date + '.zip';
+
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = name;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+
+                return { server, name };
+            } catch (e) {
+                return { server, error: "the download was interrupted - please try again" };
+            }
+        }
+
+        async function download() {
+            $('downloadButton').disabled = true;
+            $('downloadButton').textContent = 'Finding your data…';
+
+            const counts = await Promise.all(SERVERS.map(assetCountOn));
+
+            if (counts.some(c => c.expired)) {
+                resetToSignIn('Your sign-in expired. Please sign in again and retry.');
+                return;
+            }
+
+            // The server(s) holding Assets; with none anywhere (or none answering), every server, as
+            // feedback and usage counts can be there without an Asset.
+            let servers = counts.filter(c => c.count > 0).map(c => c.server);
+            if (servers.length === 0) servers = SERVERS;
+
+            $('downloadButton').textContent = 'Preparing your download…';
+
+            const outcomes = [];
+            for (const server of servers) outcomes.push(await exportFrom(server, servers.length > 1));
+
+            if (outcomes.some(o => o.expired)) {
+                resetToSignIn('Your sign-in expired. Please sign in again and retry.');
+                return;
+            }
+
+            const failed = outcomes.filter(o => o.error);
+            const saved = outcomes.filter(o => o.name);
+
+            const results = $('results');
+            results.innerHTML = '';
+
+            const summary = document.createElement('div');
+            summary.className = 'result ' + (failed.length ? 'err' : 'ok');
+            summary.textContent = (saved.length ? 'Done. Your data was saved as ' + saved.map(o => o.name).join(' and ') + '. ' : '') +
+                (failed.length ? "Some of your data couldn't be downloaded: " + failed.map(o => o.server.label + ' (' + o.error + ')').join(', ') + '.' : '');
+            results.appendChild(summary);
+
+            show('resultStep', true);
+            $('downloadButton').textContent = failed.length ? 'Try again' : 'Download again';
+            $('downloadButton').disabled = false;
+        }
+
+        window.addEventListener('load', () => {
+            google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onCredential });
+            google.accounts.id.renderButton($('googleButton'), { theme: 'outline', size: 'large', text: 'signin_with' });
+
+            $('downloadButton').addEventListener('click', download);
+            $('switchAccount').addEventListener('click', () => {
+                google.accounts.id.disableAutoSelect();
+                resetToSignIn();
+            });
+        });
+    </script>
+</body>
+
+</html>
