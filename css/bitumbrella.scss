@@ -868,6 +868,10 @@ $hrWidth: 6rem;
     background: $lightGrey;
     min-height: calc(100vh - 4.5rem);
     padding: 6rem 0 3rem;
+
+    .buu-wrap {
+        max-width: none;
+    }
 }
 
 .bu-page-content {
@@ -875,7 +879,6 @@ $hrWidth: 6rem;
     border-radius: .5rem;
     box-shadow: 0 .5rem 1rem rgba(19, 30, 19, .1);
     margin: 0 auto;
-    max-width: 52rem;
     padding: 2rem;
 
     h3 {
