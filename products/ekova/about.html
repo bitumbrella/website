@@ -284,7 +284,7 @@ root: ../../
 
 <body>
     <div class="bu">
-{% include header.html %}
+        {% include header.html %}
         <main class="bu-main">
             <section class="bu-page">
                 <div class="buu-wrap">
@@ -295,16 +295,19 @@ root: ../../
                                 <div>
                                     <h1>{{ site.app_name }}</h1>
                                     <p class="expansion"><b>E</b>xtracted <b>K</b>nowledge <b>O</b>rganizer &amp;
-                                        <b>V</b>oice <b>A</b>ssistant</p>
+                                        <b>V</b>oice <b>A</b>ssistant
+                                    </p>
                                     <p class="tagline">Your photos and documents, finally easy to find.</p>
                                 </div>
                             </div>
 
                             <p class="lead">
-                                Photos pile up, and important documents get lost in folders and inboxes. {{ site.app_name }} is a
+                                Photos pile up, and important documents get lost in folders and inboxes. {{
+                                site.app_name }} is a
                                 smart
                                 library for both.
-                                Add a photo or a document once, and {{ site.app_name }} reads it, describes it and remembers it -
+                                Add a photo or a document once, and {{ site.app_name }} reads it, describes it and
+                                remembers it -
                                 so
                                 later you can find
                                 it, or simply ask about it, in your own words.
@@ -314,7 +317,8 @@ root: ../../
                                 <p class="kicker">Smart photo library</p>
                                 <h2>Photos that know what's in them</h2>
                                 <p>
-                                    Every photo you add to {{ site.app_name }} becomes an <strong>Asset</strong> with real
+                                    Every photo you add to {{ site.app_name }} becomes an <strong>Asset</strong> with
+                                    real
                                     context
                                     around it. {{ site.app_name }}
                                     describes what's in the picture, tags it, notes its main colours, reads any text in
@@ -342,7 +346,8 @@ root: ../../
                                     document is read.
                                 </p>
                                 <p>
-                                    No more opening file after file to find one number: search or ask, and {{ site.app_name }}
+                                    No more opening file after file to find one number: search or ask, and {{
+                                    site.app_name }}
                                     takes
                                     you straight to
                                     the right document, with the original one tap away.
@@ -353,7 +358,8 @@ root: ../../
                                 <p class="kicker">Ask {{ site.app_name }}</p>
                                 <h2>Ask a question. Get the answer, not a list of files.</h2>
                                 <p>
-                                    Type or simply hold the mic and ask. {{ site.app_name }} answers instantly, using only what's
+                                    Type or simply hold the mic and ask. {{ site.app_name }} answers instantly, using
+                                    only what's
                                     in
                                     your own library -
                                     and only what's relevant to your question - and can read the answer aloud. Under
@@ -414,7 +420,14 @@ root: ../../
                             <div class="cta">
                                 <h2>Get {{ site.app_name }}</h2>
                                 <p style="margin:0">
-                                    {{ site.app_name }} is coming soon to Google Play for Android. Start free - no card needed.
+                                    {{ site.app_name }} is available on <a
+                                        href="https://play.google.com/store/apps/details?id=com.bitumbrella.dam">Google
+                                        Play for Android</a> . Start free - no card needed. <span
+                                        style="margin:0; color:cyan;">
+                                        Apple users, please hold tight. iPhone and iPad versions are coming soon.
+                                    </span>
+                                </p>
+                                <p style="margin:0;margin-top:1;">
                                     Questions or feedback? Write to us at
                                     <a
                                         href="mailto:reachus@bitumbrella.tech?subject={{ site.app_name | url_encode }}">reachus@bitumbrella.tech</a>.
